@@ -32,6 +32,35 @@ const summaryEl = $<HTMLDivElement>("summary");
 const followBtn = $<HTMLButtonElement>("follow");
 const followStatusEl = $<HTMLDivElement>("follow-status");
 
+// --- Oppstartsvindauge ---
+
+// Auk versjonen når innhaldet i vindauget blir endra, så alle får sjå det på nytt
+const INTRO_VERSION = "1";
+const INTRO_KEY = "intro-seen";
+const intro = $<HTMLDialogElement>("intro");
+
+// Firefox på Android brukar ikkje Google sin kombinerte posisjonsteneste, og gjev ofte
+// posisjon med fleire hundre meters feilmargin. Chrome gjev mykje betre resultat.
+$("intro-firefox").hidden = !/Android.*Firefox\//.test(navigator.userAgent);
+
+$("intro-ok").addEventListener("click", () => {
+  try {
+    localStorage.setItem(INTRO_KEY, INTRO_VERSION);
+  } catch {
+    // Privat modus o.l.: vindauget kjem då att neste gong, og det er greitt
+  }
+});
+$("show-intro").addEventListener("click", () => intro.showModal());
+
+function introSeen() {
+  try {
+    return localStorage.getItem(INTRO_KEY) === INTRO_VERSION;
+  } catch {
+    return false;
+  }
+}
+if (!introSeen()) intro.showModal();
+
 // MapLibre finn elles workeren relativt til si eiga fil, men Vite flyttar MapLibre ved
 // pakking utan å ta med workeren. Utan worker blir GeoJSON (ruta) aldri teikna.
 maplibregl.setWorkerUrl(maplibreWorkerUrl);

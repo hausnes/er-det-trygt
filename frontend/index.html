@@ -12,7 +12,10 @@
     <div id="map"></div>
 
     <section id="panel">
-      <h1>Er det trygt?</h1>
+      <header class="panel-header">
+        <h1>Er det trygt?</h1>
+        <button id="show-intro" class="icon" aria-label="Viktig informasjon om appen" title="Viktig informasjon">ⓘ</button>
+      </header>
 
       <div class="points">
         <button id="pick-start" class="pick" data-target="start">
@@ -39,6 +42,41 @@
         vatn, vêr eller lausmassar. Bruk eige skjønn – snu om du er i tvil.
       </p>
     </section>
+
+    <dialog id="intro" aria-labelledby="intro-title">
+      <h2 id="intro-title">Er det trygt?</h2>
+
+      <h3>Kva appen er til</h3>
+      <p>
+        Hjelp når du står i bratt eller utsett terreng utan sti og må finne ein veg ned. Appen finn ikkje stiar og
+        passar ikkje til å planleggje turar. Til det finst eigne turappar.
+      </p>
+
+      <h3>Ingen garanti</h3>
+      <p>
+        Ruta byggjer berre på terrengform frå høgdedata. Appen veit ingenting om snø, is, skredfare, lausmassar
+        eller vêr. Bratt terreng (over 30°) kan vere skredterreng. Sjekk skredvarselet på
+        <a href="https://www.varsom.no" target="_blank" rel="noopener">varsom.no</a>. Snu om du er i tvil.
+      </p>
+
+      <h3>Treng dekning</h3>
+      <p>
+        Ruta blir rekna ut på ein server, og kartet blir lasta ned undervegs. Finn ruta medan du har mobildekning.
+      </p>
+
+      <h3>GPS</h3>
+      <p>Hald skjermen på og appen open når du følgjer ruta.</p>
+      <p id="intro-firefox" class="warning" hidden>
+        Firefox gjev ofte unøyaktig posisjon (fleire hundre meter) på Android. Bruk Chrome for best resultat.
+      </p>
+
+      <h3>Naudsituasjon</h3>
+      <p>Ring <strong>112</strong>.</p>
+
+      <form method="dialog">
+        <button id="intro-ok" class="primary">Eg forstår</button>
+      </form>
+    </dialog>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
